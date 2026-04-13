@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* 🌌 Animated gradient background */
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #1a001a, #330033, #000, #2b0033);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    z-index: -2;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ✨ Stars */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.7;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.8); }
+}
+
+/* 💖 Center content */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+}
+
+/* 💌 Lines */
+.line {
+    opacity: 0;
+    font-size: clamp(16px, 4vw, 26px);
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+/* ✨ Slow cinematic animation */
+@keyframes fadeUpSlow {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(6px);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(15px);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.show {
+    animation: fadeUpSlow 3s ease forwards;
+}
+
+/* 🌟 Highlight */
+.highlight {
+    font-size: clamp(20px, 5vw, 34px);
+    background: linear-gradient(90deg, #ff4d6d, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+}
+
+/* 💍 Proposal */
+.proposal {
+    margin-top: 25px;
+    font-size: clamp(22px, 6vw, 42px);
+    opacity: 0;
+    color: #ffd700;
+}
+
+.show-proposal {
+    animation: fadeUpSlow 3s ease forwards;
+}
+</style>
+
+</head>
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<div class="container">
+    <div class="line">Pata nahin, tu yaad saanu kare, na kare</div>
+    <div class="line">Par teri yaad aake roz saade kol behandi ae</div>
+    <div class="line">Oye, tainu...</div>
+    <div class="line highlight">Tainu kehan waali, yaara, ikk gall rehndi ae</div>
+    <div class="line">Taithon laini ikk cheez, tere vall rehndi ae</div>
+    <div class="line">Mainu de ja tu deedaar ikk vaari, mere yaar</div>
+    <div class="line">Tere bina zindagi 'ch hulchal rehndi ae</div>
+    <div class="line">Hulchal rehndi ae</div>
+    <div class="line highlight">Tainu kehan waali, yaara, ikk gall rehndi ae</div>
+
+   
+</div>
+
+<script>
+const lines = document.querySelectorAll(".line");
+const proposal = document.querySelector(".proposal");
+
+/* 💌 Show lines slowly */
+lines.forEach((line, index) => {
+    setTimeout(() => {
+        line.classList.add("show");
+    }, 1000 + index * 3000); // slower + small delay
+});
+
+/* 💍 Show proposal */
+setTimeout(() => {
+    proposal.classList.add("show-proposal");
+}, 1000 + lines.length * 3000 + 1500);
+
+/* ✨ Generate stars */
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 2 + "s";
+    starsContainer.appendChild(star);
+}
+</script>
+
+</body>
+</html>
